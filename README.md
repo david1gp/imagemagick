@@ -96,16 +96,19 @@ spread them into your own `magickRun` call.
 
 ## Readers
 
-| Function                                                | Returns                                                                    |
-| ------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `imageSizeRead(path)`                                   | `{ width, height }`                                                        |
-| `imageBboxRead(path, { alphaThresholdPercent })`        | bounding box of visible pixels; an error result if fully transparent       |
-| `imageFootprintsRead(paths)`                            | size and bounding box for many images in **one** process                   |
-| `imageRgbaRead(path)`                                   | `{ width, height, data: Uint8Array }` of raw 8-bit RGBA                    |
-| `imageAlphaProfileRead(path, { axis, samples })`        | 0..1 alpha coverage per column or row; use it to find gaps between sprites |
-| `imageFxRead(path, expression, preArgs)`                | any `%[fx:…]` value as a number, e.g. mean alpha                           |
-| `imageCompare(a, b, { metric, fuzzPercent, diffPath })` | `{ distortion, equal }`; differing images are a success, not an error      |
-| `imageTextRead(path, format, args)`                     | raw `-format … info:` text for anything else                               |
+| Function                                                | Returns                                                                           |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `imageSizeRead(path)`                                   | `{ width, height }`                                                               |
+| `imageBboxRead(path, { alphaThresholdPercent })`        | bounding box of visible pixels; an error result if fully transparent              |
+| `imageFootprintsRead(paths)`                            | size and bounding box for many images in **one** process                          |
+| `imageRgbaRead(path)`                                   | `{ width, height, data: Uint8Array }` of raw 8-bit RGBA                           |
+| `imageAlphaProfileRead(path, { axis, samples })`        | 0..1 alpha coverage per column or row; use it to find gaps between sprites        |
+| `imageFxRead(path, expression, preArgs)`                | any `%[fx:…]` value as a number, e.g. mean alpha                                  |
+| `imageCompare(a, b, { metric, fuzzPercent, diffPath })` | `{ distortion, normalized, equal }`; differing images are a success, not an error |
+| `imageTextRead(path, format, args)`                     | raw `-format … info:` text for anything else                                      |
+
+> `distortion` is ImageMagick's raw metric value. For `AE`, ImageMagick 7.1.1 counts differing pixels, while 7.1.2+
+> averages the differences across channels. Use `equal` to check for a match, or compare `normalized` (0..1, 7.1.2+).
 
 ## Writers
 

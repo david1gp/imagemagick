@@ -20,9 +20,15 @@ jobs:
           bun-version: latest
 
       # ImageMagick 7 (`magick`) is required by the test suite
-      - uses: mfinelli/setup-imagemagick@v8
-        with:
-          install-libfuse2: true
+      - name: Set up ImageMagick 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo ImageMagick/ImageMagick --pattern 'ImageMagick-*-portable-Q16-linux-x64.tar.xz' --dir "$RUNNER_TEMP"
+          tar -xJf "$RUNNER_TEMP"/ImageMagick-*-portable-Q16-linux-x64.tar.xz -C "$RUNNER_TEMP"
+          dirname "$(ls "$RUNNER_TEMP"/ImageMagick-*-portable-Q16-linux-x64/bin/magick)" >> "$GITHUB_PATH"
+      - name: Show ImageMagick version
+        run: magick -version
 
       # Setup Node.js only for npm publishing with OIDC until Bun adds support for it - https://github.com/oven-sh/bun/issues/15601
       - uses: actions/setup-node@v6

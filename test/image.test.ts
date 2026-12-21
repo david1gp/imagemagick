@@ -89,13 +89,14 @@ describe("reading images", () => {
     expect(mean.success && mean.data).toBeCloseTo(60 / 800, 4)
   })
 
-  test("comparing differing images reports the differing pixel count", async () => {
+  test("comparing reports equal images as equal and differing images with a positive distortion", async () => {
     const same = await imageCompare(sprite, sprite)
-    expect(same.success && same.data).toEqual({ distortion: 0, equal: true })
+    expect(same.success && same.data.equal && same.data.distortion).toBe(0)
     const blank = join(dir, "blank.png")
     magickRunSync("fixture", [...canvasArgs(40, 20), blank])
     const different = await imageCompare(sprite, blank)
-    expect(different.success && different.data).toEqual({ distortion: 60, equal: false })
+    expect(different.success && different.data.equal).toBe(false)
+    expect(different.success && different.data.distortion).toBeGreaterThan(0)
   })
 })
 

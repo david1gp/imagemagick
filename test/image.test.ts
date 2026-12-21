@@ -128,7 +128,7 @@ describe("writing images", () => {
       { path: null, label: "missing" },
     ]
     const sheet = await montageWrite(tiles, out, { columns: 2, cellWidth: 40, cellHeight: 20, gap: 0 })
-    expect(sheet.success).toBe(true)
+    expect(sheet.success ? "" : sheet.errorMessage).toBe("")
     const size = await imageSizeRead(out)
     expect(size.success && size.data.width).toBe(80)
   })

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Set up ImageMagick 7
+        uses: mfinelli/setup-imagemagick@v8
+        with:
+          install-libfuse2: true
+      - name: Install dependencies
+        run: bun install
+      - name: Verify formatting
+        run: bun run format:check
+      - name: Lint
+        run: bun run lint
+      - name: Type-check
+        run: bun run type-check
+      - name: Test
+        run: bun run test
+      - name: Build
+        run: bun run build

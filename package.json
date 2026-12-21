@@ -1,0 +1,87 @@
+{
+  "name": "@adaptive-ds/imagemagick",
+  "version": "0.1.0",
+  "description": "Result-based Bun wrapper for the ImageMagick 7 CLI: composable argument builders, typed readers (size, bounding box, RGBA pixels, alpha profiles, compare) and writers (transform, append, montage, animated GIF, favicon ICO).",
+  "keywords": [
+    "imagemagick",
+    "magick",
+    "image",
+    "image-processing",
+    "resize",
+    "crop",
+    "trim",
+    "webp",
+    "gif",
+    "favicon",
+    "ico",
+    "montage",
+    "sprites",
+    "cli-wrapper",
+    "result",
+    "typescript",
+    "bun",
+    "adaptive-ds"
+  ],
+  "homepage": "https://github.com/david1gp/imagemagick#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/david1gp/imagemagick.git"
+  },
+  "bugs": {
+    "url": "https://github.com/david1gp/imagemagick/issues"
+  },
+  "author": {
+    "name": "David Siewert",
+    "url": "https://david-siewert.com/"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/david1gp"
+  },
+  "license": "MIT",
+  "readme": "README.md",
+  "type": "module",
+  "private": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "scripts": {
+    "dev": "bun test --watch",
+    "test": "bun test",
+    "type-check": "tsc --noEmit -p ./tsconfig.json",
+    "build": "rm -rf ./dist && tsc -p ./tsconfig.lib.json",
+    "deploy": "bash ./ops/deploy.sh",
+    "release": "bash ./ops/release.sh",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "check": "bun run format:check && bun run type-check && bun run test"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@adaptive-ds/result": "^0.6.0"
+  },
+  "devDependencies": {
+    "@adaptive-ds/result": "^0.6.0",
+    "@biomejs/biome": "^2.6.11",
+    "@types/bun": "^1.3.13",
+    "typescript": "^7.1.2"
+  }
+}

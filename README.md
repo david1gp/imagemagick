@@ -184,7 +184,8 @@ Propagate errors with an early return: `if (!r.success) return r`.
 bun install
 bun run dev      # tests in watch mode
 bun run test     # bun test (needs `magick` on PATH)
-bun run format   # biome format
+bun run format   # bun fmt
+bun run lint     # bun lint
 bun run build    # tsc → dist/
 bun run release  # changelog (git-cliff), version bump, tag, GitHub release → npm publish via CI
 ```

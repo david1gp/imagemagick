@@ -50,7 +50,7 @@
   "scripts": {
     "dev": "bun test --watch",
     "test": "bun test",
-    "type-check": "tsc --noEmit -p ./tsconfig.json",
+    "type-check": "bun check --no-script -p ./tsconfig.json",
     "build": "rm -rf ./dist && tsc -p ./tsconfig.lib.json",
     "deploy": "bash ./ops/deploy.sh",
     "release": "bash ./ops/release.sh",
